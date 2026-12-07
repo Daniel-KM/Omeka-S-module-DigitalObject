@@ -62,7 +62,7 @@
             : '<span class="o-icon-thumbnail"></span>';
 
         var $block = $list.closest('.block');
-        var match = $block.find('[name^="o:block["]:first').attr('name').match(/o:block\[([^\]]+)\]/);
+        var match = $block.find('[name^="o:block["]').first().attr('name').match(/o:block\[([^\]]+)\]/);
         var blockIndex = match ? match[1] : '__blockIndex__';
         var attachIndex = $list.find('.attachment').length;
         var titleEscaped = $('<div>').text(values.display_title || '').html();
