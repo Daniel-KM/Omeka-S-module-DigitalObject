@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 00:00+0000\n"
+"POT-Creation-Date: 2026-11-30 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -173,15 +173,30 @@ msgstr ""
 msgid "Omeka could not find any digital object."
 msgstr ""
 
-#: view/omeka/site-admin/index/theme-resource-pages.phtml:38
+#: view/omeka/site-admin/index/theme-resource-pages.phtml:43
 msgid "Digital object page"
 msgstr ""
 
-#: src/Job/MediaToDigitalObject.php:56
+#: view/omeka/site-admin/index/theme-resource-pages.phtml:62
+#: view/omeka/site-admin/index/theme-resource-pages.phtml:106
+msgid "Reset to the configuration of the theme"
+msgstr ""
+
+#: view/omeka/site-admin/index/theme-resource-pages.phtml:107
+msgid ""
+"The blocks of this site will be removed, so the blocks configured by the "
+"theme will be used again."
+msgstr ""
+
+#: view/omeka/site-admin/index/theme-resource-pages.phtml:108
+msgid "Confirm reset"
+msgstr ""
+
+#: src/Job/MediaToDigitalObject.php:57
 msgid "Query returned no item, nothing to convert."
 msgstr ""
 
-#: src/Job/MediaToDigitalObject.php:72
+#: src/Job/MediaToDigitalObject.php:73
 msgid ""
 "{count} storage_id collisions between table \"media\" and table "
 "\"digital_object\". Migration aborted. Resolve collisions (delete duplicate "
@@ -192,7 +207,7 @@ msgstr ""
 msgid "Property \"{term}\" not found, abort."
 msgstr ""
 
-#: src/Job/MediaToDigitalObject.php:90
+#: src/Job/MediaToDigitalObject.php:89
 msgid ""
 "{mode}: {total} media will be converted to digital objects (property {term})."
 msgstr ""
@@ -205,12 +220,16 @@ msgstr ""
 msgid "Conversion failed for media {id}: {message}"
 msgstr ""
 
-#: src/Job/MediaToDigitalObject.php:123
+#: src/Job/MediaToDigitalObject.php:124
 msgid "{count} / {total} media converted."
 msgstr ""
 
-#: src/Job/MediaToDigitalObject.php:129
+#: src/Job/MediaToDigitalObject.php:130
 msgid "Conversion complete: {count} / {total} media converted."
+msgstr ""
+
+#: src/Job/MediaToDigitalObject.php:136
+msgid "The conversion failed for all {total} media."
 msgstr ""
 
 #: src/Job/DigitalObjectToMedia.php:49
@@ -223,27 +242,31 @@ msgstr ""
 msgid "{mode}: {count} digital objects will be converted back to media."
 msgstr ""
 
-#: src/Job/DigitalObjectToMedia.php:75
+#: src/Job/DigitalObjectToMedia.php:76
 msgid "Job stopped after converting {count} digital objects."
 msgstr ""
 
-#: src/Job/DigitalObjectToMedia.php:92
+#: src/Job/DigitalObjectToMedia.php:93
 msgid "Conversion failed for digital object {id}: {message}"
 msgstr ""
 
-#: src/Job/DigitalObjectToMedia.php:98
+#: src/Job/DigitalObjectToMedia.php:100
 msgid "{count} / {total} digital objects converted."
 msgstr ""
 
-#: src/Job/DigitalObjectToMedia.php:106
+#: src/Job/DigitalObjectToMedia.php:108
 msgid ""
 "{count} digital objects are not referenced by any item and were skipped: "
 "{ids}"
 msgstr ""
 
-#: src/Job/DigitalObjectToMedia.php:115
+#: src/Job/DigitalObjectToMedia.php:117
 msgid ""
 "Conversion complete: {count} / {total} digital objects converted to media."
+msgstr ""
+
+#: src/Job/DigitalObjectToMedia.php:123
+msgid "The conversion failed for all {total} digital objects."
 msgstr ""
 
 #: src/Form/ConfigForm.php:19
@@ -374,22 +397,26 @@ msgstr ""
 msgid "Log what would be reverted without modifying the database."
 msgstr ""
 
-#: src/Api/Adapter/DigitalObjectAdapter.php:129 config/module.config.php:7
+#: src/Api/Adapter/DigitalObjectAdapter.php:115
+msgid "The file is not a temp file."
+msgstr ""
+
+#: src/Api/Adapter/DigitalObjectAdapter.php:147 config/module.config.php:7
 msgid "A file or a URL is required."
 msgstr ""
 
-#: src/Api/Adapter/DigitalObjectAdapter.php:157
+#: src/Api/Adapter/DigitalObjectAdapter.php:175
 msgid "Sideload requires the module FileSideload."
 msgstr ""
 
-#: src/Api/Adapter/DigitalObjectAdapter.php:172
+#: src/Api/Adapter/DigitalObjectAdapter.php:190
 #, php-format
 msgid ""
 "Cannot sideload file \"%s\". File does not exist or does not have sufficient "
 "permissions."
 msgstr ""
 
-#: src/Api/Adapter/DigitalObjectAdapter.php:180
+#: src/Api/Adapter/DigitalObjectAdapter.php:198
 #, php-format
 msgid "Cannot copy sideloaded file \"%s\"."
 msgstr ""
