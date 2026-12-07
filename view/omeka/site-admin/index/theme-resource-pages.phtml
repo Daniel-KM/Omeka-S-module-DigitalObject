@@ -9,6 +9,11 @@
  *
  * Section labels are resolved through a translation map; unknown resource names
  * fall back to their machine name.
+ *
+ * The button to reset the blocks to the configuration of the theme is kept in
+ * sync with the core: the variable "hasBlocksOfSite" is set by the core only
+ * since it provides the button, so the button is simply not displayed with an
+ * older core, where the module Easy Admin adds it.
  */
 $this->htmlElement('body')->appendAttribute('class', 'sites theme-resource-pages');
 $this->headScript()->appendFile($this->assetUrl('js/site-theme-resource-pages.js', 'Omeka'));
@@ -53,6 +58,9 @@ foreach ($resourceNames as $resourceName) {
 
 <div id="page-actions">
     <?php echo $this->cancelButton(); ?>
+    <?php if (!empty($hasBlocksOfSite)): ?>
+    <a href="#" class="button sidebar-content" data-sidebar-selector="#sidebar-reset-blocks"><?php echo $this->translate('Reset to the configuration of the theme'); ?></a>
+    <?php endif; ?>
     <button><?php echo $this->translate('Save'); ?></button>
 </div>
 
@@ -89,3 +97,16 @@ foreach ($resourceNames as $resourceName) {
     <p class="no-block-layouts" style="display: none;"><?php echo $this->translate('There are no available blocks.'); ?></p>
 </div>
 <?php endforeach; ?>
+
+<?php if (!empty($hasBlocksOfSite)): ?>
+<div id="sidebar-reset-blocks" class="sidebar">
+    <a href="#" class="sidebar-close o-icon-close" title="<?php echo $this->escapeHtml($this->translate('Close')); ?>" aria-label="<?php echo $this->escapeHtml($this->translate('Close')); ?>"></a>
+    <div class="sidebar-content">
+        <div id="sidebar-confirm">
+            <h3><?php echo $this->translate('Reset to the configuration of the theme'); ?></h3>
+            <p><?php echo $this->translate('The blocks of this site will be removed, so the blocks configured by the theme will be used again.'); ?></p>
+            <button type="submit" form="resource-page-config-form" name="reset_blocks" value="1" class="button red"><?php echo $this->translate('Confirm reset'); ?></button>
+        </div>
+    </div>
+</div>
+<?php endif; ?>
