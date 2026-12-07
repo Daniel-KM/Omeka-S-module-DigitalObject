@@ -69,6 +69,7 @@ class DigitalObjectToMedia extends AbstractJob
         }
 
         $count = 0;
+        $failed = 0;
         foreach ($doIds as $doId) {
             if ($this->shouldStop()) {
                 $this->logger->warn(
@@ -92,6 +93,7 @@ class DigitalObjectToMedia extends AbstractJob
                     'Conversion failed for digital object {id}: {message}', // @translate
                     ['id' => $doId, 'message' => $e->getMessage()]
                 );
+                ++$failed;
             }
             if ($count > 0 && $count % 100 === 0) {
                 $this->logger->info(
@@ -115,6 +117,13 @@ class DigitalObjectToMedia extends AbstractJob
             'Conversion complete: {count} / {total} digital objects converted to media.', // @translate
             ['count' => $count, 'total' => $total]
         );
+
+        if ($failed && !$count) {
+            throw new \Common\Job\Exception\RuntimeException(
+                'The conversion failed for all {total} digital objects.', // @translate
+                ['total' => $failed]
+            );
+        }
     }
 
     /**

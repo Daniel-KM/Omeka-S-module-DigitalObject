@@ -2,6 +2,7 @@
 
 namespace DigitalObject\Job;
 
+use Common\Job\Exception\RuntimeException;
 use Doctrine\DBAL\Connection;
 use Omeka\Job\AbstractJob;
 
@@ -68,20 +69,18 @@ class MediaToDigitalObject extends AbstractJob
             'SELECT COUNT(*) FROM media m INNER JOIN digital_object d ON m.storage_id = d.storage_id AND m.storage_id IS NOT NULL'
         );
         if ($collisions > 0) {
-            $this->logger->err(
+            throw new RuntimeException(
                 '{count} storage_id collisions between table "media" and table "digital_object". Migration aborted. Resolve collisions (delete duplicate digital objects or rename storage_ids) and retry.', // @translate
                 ['count' => $collisions]
             );
-            return;
         }
 
         $propertyId = $this->propertyId($propertyTerm);
         if (!$propertyId) {
-            $this->logger->err(
+            throw new RuntimeException(
                 'Property "{term}" not found, abort.', // @translate
                 ['term' => $propertyTerm]
             );
-            return;
         }
 
         $mediaIds = $this->findMedia($onlyWithFile, $ingesters, $mediaTypes, $itemIds);
@@ -101,6 +100,7 @@ class MediaToDigitalObject extends AbstractJob
 
         $resourceType = \DigitalObject\Entity\DigitalObject::class;
         $count = 0;
+        $failed = 0;
         foreach ($mediaIds as $mediaId) {
             if ($this->shouldStop()) {
                 $this->logger->warn(
@@ -117,6 +117,7 @@ class MediaToDigitalObject extends AbstractJob
                     'Conversion failed for media {id}: {message}', // @translate
                     ['id' => $mediaId, 'message' => $e->getMessage()]
                 );
+                ++$failed;
             }
             if ($count % 100 === 0) {
                 $this->logger->info(
@@ -129,6 +130,13 @@ class MediaToDigitalObject extends AbstractJob
             'Conversion complete: {count} / {total} media converted.', // @translate
             ['count' => $count, 'total' => $total]
         );
+
+        if ($failed && !$count) {
+            throw new RuntimeException(
+                'The conversion failed for all {total} media.', // @translate
+                ['total' => $failed]
+            );
+        }
     }
 
     /**
