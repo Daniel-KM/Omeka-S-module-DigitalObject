@@ -13,6 +13,18 @@ class DigitalObject extends AbstractResource
         return 'resource:digitalobject';
     }
 
+    /**
+     * Group the data type with the core resources when the core merges the
+     * option groups, else in its own group, because the core replaced its
+     * group "Resource" by the one of the modules.
+     */
+    public function getOptgroupLabel()
+    {
+        return method_exists(\Omeka\View\Helper\DataType::class, 'mergeOptgroups')
+            ? 'Resource' // @translate
+            : 'Digital objects'; // @translate
+    }
+
     public function getLabel()
     {
         return 'Digital object'; // @translate
